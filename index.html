@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Isabella Costa | Designer de Sobrancelhas — Bybella Design</title>
+  <meta name="description" content="Design de sobrancelhas personalizado, henna, tintura, brow lamination e depilação do buço com Isabella Costa. Agende seu horário pelo WhatsApp.">
+  <meta name="theme-color" content="#4a2c1e">
+  <meta name="color-scheme" content="light dark">
+
+  <!-- Compartilhamento (trocar og:image por uma URL absoluta ao publicar) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Isabella Costa | Designer de Sobrancelhas">
+  <meta property="og:description" content="Realce o que há de mais bonito em você com um atendimento personalizado, feito para valorizar sua beleza única.">
+  <meta property="og:image" content="assets/images/HERO-INSTRUMENTOS-DESKTOP.jpg">
+
+  <link rel="icon" type="image/png" href="assets/icons/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+
+  <!-- Tema + animações: executa antes da primeira pintura (evita "piscar") -->
+  <script>
+    (function () {
+      var root = document.documentElement, theme = 'light';
+      try { theme = localStorage.getItem('bybella-theme') === 'dark' ? 'dark' : 'light'; } catch (e) {}
+      root.setAttribute('data-theme', theme);
+      if (theme === 'dark') {
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute('content', '#1d110b');
+      }
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduce) root.classList.add('anim');
+    })();
+  </script>
+
+  <link rel="preload" href="assets/fonts/gilda-display.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/fonts/cormorant-italic.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/fonts/jost.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" as="image" href="assets/images/HERO-INSTRUMENTOS-DESKTOP.jpg" media="(min-width: 600px) and (min-aspect-ratio: 101/100)">
+  <link rel="preload" as="image" href="assets/images/HERO-INSTRUMENTOS-MOBILE.jpg" media="(max-width: 599px), (max-aspect-ratio: 1/1)">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+
+<body data-whatsapp="5511986467340">
+
+<!-- Ícones (sprite) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></g></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.6A8.4 8.4 0 0 1 9.4 4 8.6 8.6 0 1 0 20 14.6Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2a8.8 8.8 0 0 0-7.5 13.4L3.2 20.8l4.3-1.2A8.8 8.8 0 1 0 12 3.2Z"/><path d="M9.2 8.6c-.3.7-.2 1.8.9 3.3 1.2 1.6 2.6 2.4 3.6 2.6.8.1 1.4-.4 1.6-1l-1.7-.9-.8.6c-.9-.3-1.9-1.2-2.3-2.1l.6-.8-.9-1.7c-.4.1-.8.4-1 .8Z"/></g></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 21s7-6 7-11.4A7 7 0 0 0 5 9.6C5 15 12 21 12 21Z"/><circle cx="12" cy="9.6" r="2.4"/></g></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.6 9 3.2l1.6 4-1.9 1.3a10.5 10.5 0 0 0 5.8 5.8l1.3-1.9 4 1.6-.4 2.4a2.4 2.4 0 0 1-2.4 2A14.8 14.8 0 0 1 4.6 6 2.4 2.4 0 0 1 6.6 3.6Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.2 2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.7Z" fill="currentColor"/></symbol>
+    <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- ============ CABEÇALHO ============ -->
+<header class="site-header" id="topo">
+  <div class="site-header__inner">
+    <a class="brand" href="#home" aria-label="Bybella Design — Isabella Costa, início">
+      <img src="assets/logo/logo-bybella-claro.png" alt="Bybella Design" width="1658" height="928">
+    </a>
+
+    <nav class="nav" aria-label="Principal">
+      <ul class="nav__list">
+        <li><a class="nav__link" href="#home">Home</a></li>
+        <li><a class="nav__link" href="#sobre">Sobre</a></li>
+        <li><a class="nav__link" href="#servicos">Serviços</a></li>
+        <li><a class="nav__link" href="#galeria">Galeria</a></li>
+        <li><a class="nav__link" href="#depoimentos">Depoimentos</a></li>
+        <li><a class="nav__link" href="#onde-estamos">Onde Estamos</a></li>
+      </ul>
+    </nav>
+
+    <div class="site-header__tools">
+      <button class="theme-switch" type="button" role="switch" aria-checked="false" aria-label="Ativar modo noturno" data-theme-toggle>
+        <svg class="icon icon--sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        <svg class="icon icon--moon" aria-hidden="true"><use href="#i-moon"/></svg>
+      </button>
+      <a class="btn btn--solid nav__cta" data-wa href="#">
+        <span>Agendar</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Abrir menu">
+        <span class="nav-toggle__bar"></span><span class="nav-toggle__bar"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ MENU MOBILE (tela cheia) ============ -->
+<div class="mobile-menu" id="menu-mobile" aria-hidden="true" inert>
+  <div class="mobile-menu__bg" aria-hidden="true"></div>
+  <nav class="mobile-menu__nav" aria-label="Menu mobile">
+    <ul>
+      <li style="--i:0"><a href="#home">Home</a></li>
+      <li style="--i:1"><a href="#sobre">Sobre</a></li>
+      <li style="--i:2"><a href="#servicos">Serviços</a></li>
+      <li style="--i:3"><a href="#galeria">Galeria</a></li>
+      <li style="--i:4"><a href="#depoimentos">Depoimentos</a></li>
+      <li style="--i:5"><a href="#onde-estamos">Onde Estamos</a></li>
+    </ul>
+    <a class="btn btn--solid mobile-menu__cta" data-wa href="#" style="--i:6"><span>Agendar horário</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <button class="theme-switch theme-switch--lg mobile-menu__theme" type="button" role="switch" aria-checked="false" aria-label="Ativar modo noturno" data-theme-toggle style="--i:7">
+      <svg class="icon icon--sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      <svg class="icon icon--moon" aria-hidden="true"><use href="#i-moon"/></svg>
+      <span class="theme-switch__label" data-theme-label>Modo noturno</span>
+    </button>
+  </nav>
+</div>
+
+<main id="conteudo">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home" aria-labelledby="hero-title">
+  <div class="hero__bg" aria-hidden="true" data-hero-photo>
+    <div class="hero__photo"></div>
+    <div class="hero__tone"></div>
+    <div class="hero__shade"></div>
+  </div>
+
+  <div class="hero__curves" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="none" focusable="false">
+      <defs>
+        <linearGradient id="goldA" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#e9cf9c" stop-opacity="0"/><stop offset=".35" stop-color="#e2c185" stop-opacity=".95"/><stop offset="1" stop-color="#c9a063" stop-opacity="0"/></linearGradient>
+        <linearGradient id="goldB" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#c9a063" stop-opacity="0"/><stop offset=".6" stop-color="#e9cf9c" stop-opacity=".95"/><stop offset="1" stop-color="#e2c185" stop-opacity=".2"/></linearGradient>
+      </defs>
+      <path class="hero__curve hero__curve--a" d="M-10 112 C 150 82, 330 46, 640 26" fill="none" stroke="url(#goldA)" stroke-width="1.4" vector-effect="non-scaling-stroke" pathLength="1"/>
+      <path class="hero__curve hero__curve--b" d="M1010 910 C 1190 760, 1330 640, 1450 610" fill="none" stroke="url(#goldB)" stroke-width="1.4" vector-effect="non-scaling-stroke" pathLength="1"/>
+    </svg>
+  </div>
+
+  <div class="hero__inner">
+    <div class="hero__text">
+      <div class="hero__head">
+        <p class="hero__tag" data-hero>Beleza • Autoestima • Cuidado</p>
+        <span class="hero__tag-rule" data-hero aria-hidden="true"></span>
+        <h1 class="hero__name" id="hero-title" data-hero><span class="hero__name-line">Isabella</span> <span class="hero__name-line">Costa</span></h1>
+        <p class="hero__role" data-hero>Designer de Sobrancelhas</p>
+        <span class="hero__rule" data-hero aria-hidden="true"></span>
+      </div>
+      <div class="hero__body">
+        <p class="hero__lead" data-hero><span class="hero__lead-em">Realce o que há de mais bonito em você</span> <span class="hero__lead-txt">com um atendimento personalizado, feito para valorizar sua beleza única.</span></p>
+        <a class="btn btn--hero hero__cta" data-hero data-wa href="#"><span>Agendar um horário</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+  <a class="hero__scroll" href="#sobre" data-hero aria-label="Deslizar para conhecer">
+    <svg class="hero__mouse" viewBox="0 0 24 36" aria-hidden="true" focusable="false"><rect x="3.5" y="1.5" width="17" height="33" rx="8.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path class="hero__mouse-dot" d="M12 8v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+    <span class="hero__scroll-row"><i aria-hidden="true"></i><span>Deslize para conhecer</span><i aria-hidden="true"></i></span>
+  </a>
+
+  <svg class="hero__wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path class="hero__wave-back" d="M0 60 C 240 10, 480 10, 720 52 S 1200 100, 1440 40 L1440 120 L0 120 Z"/>
+    <path class="hero__wave-front" d="M0 86 C 260 40, 520 40, 760 80 S 1220 116, 1440 70 L1440 120 L0 120 Z"/>
+  </svg>
+</section>
+
+<!-- ============ SOBRE ============ -->
+<section class="section sobre" id="sobre" aria-labelledby="sobre-title">
+  <div class="container sobre__grid">
+    <figure class="sobre__photo" data-reveal="photo">
+      <div class="sobre__arch">
+        <img src="assets/images/ISABELLA-ATENDIMENTO.jpg" alt="Isabella Costa realizando o design de sobrancelhas em uma cliente" width="1078" height="1440" loading="lazy" decoding="async">
+      </div>
+      <span class="sobre__ring" aria-hidden="true"></span>
+    </figure>
+
+    <div class="sobre__content">
+      <p class="eyebrow" data-reveal>Sobre mim</p>
+      <h2 class="section-title" id="sobre-title" data-reveal>Uma paixão que se tornou propósito.</h2>
+      <div class="sobre__text" data-reveal-stagger>
+        <p>Minha história na área da beleza começou através da minha família. Minha avó tem um salão há mais de 30 anos e, convivendo nesse ambiente, fui criando carinho e me identificando cada vez mais com esse universo.</p>
+        <p>Foi assim que comecei minha trajetória no design de sobrancelhas, área em que atuo há 1 ano e meio.</p>
+        <p>Sou apaixonada por valorizar a beleza natural de cada pessoa, respeitando seus traços e características. Acredito que cada sobrancelha é única e merece um cuidado personalizado.</p>
+        <p>Meu objetivo é proporcionar uma experiência de cuidado, autoestima e confiança, fazendo com que cada cliente se sinta especial e ainda mais bonita.</p>
+      </div>
+      <p class="sobre__quote" data-reveal>Meu propósito é realçar o que há de melhor em você.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVIÇOS ============ -->
+<section class="section servicos" id="servicos" aria-labelledby="servicos-title">
+  <div class="container">
+    <header class="section-head" data-reveal-stagger>
+      <p class="eyebrow">Serviços</p>
+      <h2 class="section-title" id="servicos-title">Cuidado em cada detalhe.</h2>
+      <p class="section-sub">Procedimentos pensados para valorizar a sua beleza natural e realçar a sua autoestima.</p>
+    </header>
+
+    <ul class="servicos__grid">
+      <li class="service" style="--i:0">
+        <div class="service__inner">
+          <h3 class="service__title">Design de Sobrancelhas Personalizado</h3>
+          <p class="service__text">Mapeamento facial e alinhamento ideal para harmonizar o seu olhar respeitando seus traços naturais.</p>
+          <p class="service__price">R$ 35,00</p>
+        </div>
+      </li>
+      <li class="service" style="--i:1">
+        <div class="service__inner">
+          <h3 class="service__title">Design de Sobrancelhas com Henna</h3>
+          <p class="service__text">Alinhamento com aplicação de henna para preencher falhas, dar definição e garantir um acabamento natural.</p>
+          <p class="service__price">R$ 50,00</p>
+        </div>
+      </li>
+      <li class="service" style="--i:2">
+        <div class="service__inner">
+          <h3 class="service__title">Design de Sobrancelhas com Tintura</h3>
+          <p class="service__text">Coloração específica para os fios, ideal para realçar a cor, dar volume visual e durabilidade ao design.</p>
+          <p class="service__price">R$ 50,00</p>
+        </div>
+      </li>
+      <li class="service" style="--i:3">
+        <div class="service__inner">
+          <h3 class="service__title">Brow Lamination</h3>
+          <p class="service__text">Técnica que alinha, encorpa e modela os fios para cima, proporcionando um efeito de volume natural e moderno.</p>
+          <p class="service__price">R$ 95,00</p>
+        </div>
+      </li>
+      <li class="service" style="--i:4">
+        <div class="service__inner">
+          <h3 class="service__title">Buço</h3>
+          <p class="service__text">Remoção delicada e precisa dos pelos do buço para uma pele mais lisa, uniforme e bem cuidada.</p>
+          <p class="service__price">R$ 15,00</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ GALERIA ============ -->
+<section class="section galeria" id="galeria" aria-labelledby="galeria-title">
+  <div class="container">
+    <header class="section-head" data-reveal-stagger>
+      <p class="eyebrow">Galeria</p>
+      <h2 class="section-title" id="galeria-title">Resultados que encantam.</h2>
+      <p class="section-sub">Confira alguns dos meus trabalhos e inspire-se para o seu próximo atendimento.</p>
+    </header>
+
+    <div class="gallery" data-gallery data-reveal>
+      <div class="gallery__tabs" role="tablist" aria-label="Categorias da galeria">
+        <button class="gallery__tab is-active" role="tab" id="tab-brow" aria-controls="panel-brow" aria-selected="true" data-tab="brow"
+                data-cta="Agendar minha Brow Lamination" data-msg="Olá, Isabella! Vi os resultados de Brow Lamination no seu site e gostaria de agendar um horário.">Brow Lamination</button>
+        <button class="gallery__tab" role="tab" id="tab-buco" aria-controls="panel-buco" aria-selected="false" tabindex="-1" data-tab="buco"
+                data-cta="Agendar meu Design + Buço" data-msg="Olá, Isabella! Vi o seu trabalho no site e gostaria de agendar um horário.">Depilação do Buço</button>
+        <button class="gallery__tab" role="tab" id="tab-design" aria-controls="panel-design" aria-selected="false" tabindex="-1" data-tab="design"
+                data-cta="Agendar meu Design Personalizado" data-msg="Olá, Isabella! Vi os resultados de Design Personalizado no seu site e gostaria de agendar um horário.">Design</button>
+        <button class="gallery__tab" role="tab" id="tab-ht" aria-controls="panel-ht" aria-selected="false" tabindex="-1" data-tab="ht"
+                data-cta="Agendar meu Design com Henna ou Tintura" data-msg="Olá, Isabella! Vi os resultados de Design com Henna e Tintura no seu site e gostaria de agendar um horário.">Henna e Tintura</button>
+      </div>
+
+      <div class="gallery__panel is-active" role="tabpanel" id="panel-brow" aria-labelledby="tab-brow">
+        <div class="gallery__grid">
+          <button class="shot" type="button" data-full="assets/images/BROW-IMG-01.jpg" data-alt="Resultado de Brow Lamination — foto 1"><img src="assets/images/BROW-IMG-01.jpg" alt="Resultado de Brow Lamination — foto 1" width="1112" height="1280" loading="lazy" decoding="async"></button>
+          <button class="shot" type="button" data-full="assets/images/BROW-IMG-02.jpg" data-alt="Resultado de Brow Lamination — foto 2"><img src="assets/images/BROW-IMG-02.jpg" alt="Resultado de Brow Lamination — foto 2" width="719" height="1280" loading="lazy" decoding="async"></button>
+          <button class="shot" type="button" data-full="assets/images/BROW-IMG-03.jpg" data-alt="Resultado de Brow Lamination — foto 3"><img src="assets/images/BROW-IMG-03.jpg" alt="Resultado de Brow Lamination — foto 3" width="735" height="980" loading="lazy" decoding="async"></button>
+          <button class="shot" type="button" data-full="assets/images/BROW-IMG-04.jpg" data-alt="Resultado de Brow Lamination — foto 4"><img src="assets/images/BROW-IMG-04.jpg" alt="Resultado de Brow Lamination — foto 4" width="736" height="981" loading="lazy" decoding="async"></button>
+        </div>
+      </div>
+
+      <div class="gallery__panel" role="tabpanel" id="panel-buco" aria-labelledby="tab-buco" hidden>
+        <div class="gallery__grid">
+          <button class="shot" type="button" data-full="assets/images/BU_O-IMG-01.jpg" data-alt="Depilação do buço — foto 1"><img src="assets/images/BU_O-IMG-01.jpg" alt="Depilação do buço — foto 1" width="736" height="736" loading="lazy" decoding="async"></button>
+          <button class="shot" type="button" data-full="assets/images/BU_O-IMG-02.jpg" data-alt="Depilação do buço — foto 2"><img src="assets/images/BU_O-IMG-02.jpg" alt="Depilação do buço — foto 2" width="511" height="682" loading="lazy" decoding="async"></button>
+        </div>
+      </div>
+
+      <div class="gallery__panel" role="tabpanel" id="panel-design" aria-labelledby="tab-design" hidden>
+        <div class="gallery__grid">
+          <button class="shot" type="button" data-full="assets/images/DESIGN-IMG-01.jpg" data-alt="Design de sobrancelhas — foto 1"><img src="assets/images/DESIGN-IMG-01.jpg" alt="Design de sobrancelhas — foto 1" width="720" height="1280" loading="lazy" decoding="async"></button>
+          <button class="shot" type="button" data-full="assets/images/DESIGN-IMG-02.jpg" data-alt="Design de sobrancelhas — foto 2"><img src="assets/images/DESIGN-IMG-02.jpg" alt="Design de sobrancelhas — foto 2" width="733" height="857" loading="lazy" decoding="async"></button>
+          <button class="shot" type="button" data-full="assets/images/DESIGN-IMG-03.jpg" data-alt="Design de sobrancelhas — foto 3"><img src="assets/images/DESIGN-IMG-03.jpg" alt="Design de sobrancelhas — foto 3" width="736" height="981" loading="lazy" decoding="async"></button>
+        </div>
+      </div>
+
+      <div class="gallery__panel" role="tabpanel" id="panel-ht" aria-labelledby="tab-ht" hidden>
+        <div class="gallery__grid">
+          <button class="shot" type="button" data-full="assets/images/HT-IMG-01.jpg" data-alt="Design com henna e tintura — foto 1"><img src="assets/images/HT-IMG-01.jpg" alt="Design com henna e tintura — foto 1" width="720" height="1280" loading="lazy" decoding="async"></button>
+          <button class="shot" type="button" data-full="assets/images/HT-IMG-02.jpg" data-alt="Design com henna e tintura — foto 2"><img src="assets/images/HT-IMG-02.jpg" alt="Design com henna e tintura — foto 2" width="720" height="1280" loading="lazy" decoding="async"></button>
+          <button class="shot" type="button" data-full="assets/images/HT-IMG-03.jpg" data-alt="Design com henna e tintura — foto 3"><img src="assets/images/HT-IMG-03.jpg" alt="Design com henna e tintura — foto 3" width="720" height="1280" loading="lazy" decoding="async"></button>
+          <button class="shot" type="button" data-full="assets/images/HT-IMG-04.jpg" data-alt="Design com henna e tintura — foto 4"><img src="assets/images/HT-IMG-04.jpg" alt="Design com henna e tintura — foto 4" width="736" height="1308" loading="lazy" decoding="async"></button>
+        </div>
+      </div>
+
+      <div class="gallery__cta">
+        <a class="btn btn--solid" data-gallery-cta data-wa href="#"><span data-gallery-cta-label>Agendar minha Brow Lamination</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEPOIMENTOS ============ -->
+<section class="section depoimentos" id="depoimentos" aria-labelledby="depo-title">
+  <div class="container">
+    <header class="section-head" data-reveal-stagger>
+      <p class="eyebrow">Depoimentos</p>
+      <h2 class="section-title" id="depo-title">Clientes reais, resultados reais.</h2>
+      <p class="section-sub">“Satisfação de quem já viveu essa experiência é a nossa maior motivação.”</p>
+    </header>
+
+    <div class="depo" data-carousel data-reveal>
+      <div class="depo__viewport">
+        <ul class="depo__track" tabindex="0" aria-label="Depoimentos de clientes">
+          <li class="depo__card">
+            <blockquote class="depo__quote">Saí do atendimento me sentindo muito mais confiante. A Isabella entendeu o que combinava com o meu rosto e o resultado ficou natural e delicado.</blockquote>
+            <p class="depo__stars" role="img" aria-label="Avaliação: 5 de 5 estrelas"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></p>
+            <p class="depo__name">Camila R.</p>
+          </li>
+          <li class="depo__card">
+            <blockquote class="depo__quote">Atendimento cuidadoso do começo ao fim. Fiz o design com henna e amei como as sobrancelhas ficaram preenchidas, com um acabamento lindo.</blockquote>
+            <p class="depo__stars" role="img" aria-label="Avaliação: 5 de 5 estrelas"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></p>
+            <p class="depo__name">Beatriz S.</p>
+          </li>
+          <li class="depo__card">
+            <blockquote class="depo__quote">A brow lamination deixou meu olhar completamente diferente, com um efeito moderno e natural. Já deixei marcado o meu próximo horário!</blockquote>
+            <p class="depo__stars" role="img" aria-label="Avaliação: 5 de 5 estrelas"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></p>
+            <p class="depo__name">Larissa M.</p>
+          </li>
+          <li class="depo__card">
+            <blockquote class="depo__quote">Ambiente aconchegante e muito capricho em cada detalhe. Super recomendo para quem quer valorizar a beleza natural.</blockquote>
+            <p class="depo__stars" role="img" aria-label="Avaliação: 5 de 5 estrelas"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></p>
+            <p class="depo__name">Fernanda A.</p>
+          </li>
+        </ul>
+      </div>
+      <div class="depo__controls">
+        <button class="round-btn" type="button" data-carousel-prev aria-label="Depoimento anterior"><svg class="icon" aria-hidden="true"><use href="#i-chev-l"/></svg></button>
+        <div class="depo__dots" data-carousel-dots></div>
+        <button class="round-btn" type="button" data-carousel-next aria-label="Próximo depoimento"><svg class="icon" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
+      </div>
+      <p class="depo__note">Depoimentos de exemplo (fictícios). Substitua pelos relatos reais das clientes antes de publicar.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PASSO A PASSO ============ -->
+<section class="section passos" id="passo-a-passo" aria-labelledby="passos-title">
+  <div class="container">
+    <header class="section-head section-head--on-dark" data-reveal-stagger>
+      <p class="eyebrow">Passo a passo</p>
+      <h2 class="section-title" id="passos-title">Seu atendimento, do início ao fim.</h2>
+      <p class="section-sub">Um processo simples, pensado para a sua comodidade.</p>
+    </header>
+    <ol class="passos__grid">
+      <li class="passo"><span class="passo__num" aria-hidden="true">01</span><h3 class="passo__title">Escolha seu serviço</h3><p class="passo__text">Encontre o cuidado ideal que combina com o que você deseja.</p></li>
+      <li class="passo"><span class="passo__num" aria-hidden="true">02</span><h3 class="passo__title">Agende seu momento</h3><p class="passo__text">Entre em contato pelo WhatsApp e escolha o melhor horário.</p></li>
+      <li class="passo"><span class="passo__num" aria-hidden="true">03</span><h3 class="passo__title">Viva a experiência</h3><p class="passo__text">Desfrute de um atendimento feito com carinho para realçar sua beleza.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ ONDE ESTAMOS ============ -->
+<section class="section local" id="onde-estamos" aria-labelledby="local-title">
+  <div class="container">
+    <header class="section-head section-head--on-dark" data-reveal-stagger>
+      <p class="eyebrow">Onde estamos</p>
+      <h2 class="section-title" id="local-title">Venha viver essa experiência.</h2>
+    </header>
+
+    <div class="local__grid">
+      <ul class="local__info" data-reveal-stagger>
+        <li class="info">
+          <span class="info__icon"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
+          <div><h3 class="info__label">Endereço</h3>
+            <p class="info__text"><strong class="info__strong">Studio Nayra Caroline</strong><br>Rua Ipanhambuçu, nº 17<br>Zona Leste, São Paulo</p>
+            <a class="info__link" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Ipanhambu%C3%A7u%2C+17%2C+S%C3%A3o+Paulo+-+SP" target="_blank" rel="noopener">Abrir no Google Maps <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        </li>
+        <li class="info">
+          <span class="info__icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span>
+          <div><h3 class="info__label">Horário de atendimento</h3><p class="info__text">Terça a Sábado, das 9h às 19h.</p></div>
+        </li>
+        <li class="info">
+          <span class="info__icon"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg></span>
+          <div><h3 class="info__label">WhatsApp</h3><p class="info__text"><a class="info__link info__link--plain" data-wa href="#">(11) 98646-7340</a></p></div>
+        </li>
+      </ul>
+
+      <div class="local__map" data-reveal>
+        <div class="map-fallback" aria-hidden="true">
+          <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+          <p>Studio Nayra Caroline<br>Rua Ipanhambuçu, nº 17 — Zona Leste, São Paulo</p>
+        </div>
+        <iframe src="https://www.google.com/maps?q=Rua+Ipanhambu%C3%A7u%2C+17%2C+S%C3%A3o+Paulo+-+SP&amp;output=embed" title="Mapa com a localização do Studio Nayra Caroline, Rua Ipanhambuçu, 17, São Paulo" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ RODAPÉ ============ -->
+<footer class="footer">
+  <div class="container footer__top">
+    <div class="footer__brand">
+      <a href="#home" class="footer__logo" aria-label="Bybella Design — voltar ao topo"><img class="logo-on-light" src="assets/logo/logo-bybella-transparente.png" alt="Bybella Design" width="1658" height="928" loading="lazy"><img class="logo-on-dark" src="assets/logo/logo-bybella-claro.png" alt="" width="1658" height="928" loading="lazy"></a>
+      <p class="footer__tagline">Isabella Costa — Designer de Sobrancelhas</p>
+    </div>
+    <ul class="footer__list footer__list--nav" aria-label="Links do rodapé">
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#galeria">Galeria</a></li>
+      <li><a href="#depoimentos">Depoimentos</a></li>
+      <li><a href="#onde-estamos">Onde Estamos</a></li>
+    </ul>
+    <ul class="footer__list footer__list--contact">
+      <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>Studio Nayra Caroline<br>Rua Ipanhambuçu, nº 17<br>Zona Leste, São Paulo<br><a class="footer__link" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Ipanhambu%C3%A7u%2C+17%2C+S%C3%A3o+Paulo+-+SP" target="_blank" rel="noopener">Ver no mapa →</a></span></li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg><a class="footer__link" href="https://www.instagram.com/bybelladesign_/" target="_blank" rel="noopener">@bybelladesign_</a></li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg><a class="footer__link" data-wa href="#">(11) 98646-7340</a></li>
+    </ul>
+  </div>
+  <div class="footer__bar">
+    <p>Beleza que inspira • Isabella Costa — Designer de Sobrancelhas • Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<!-- ============ LIGHTBOX ============ -->
+<dialog class="lightbox" id="lightbox" aria-label="Visualização ampliada da foto">
+  <button class="lightbox__btn lightbox__close" type="button" data-lb-close aria-label="Fechar"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+  <button class="lightbox__btn lightbox__prev" type="button" data-lb-prev aria-label="Foto anterior"><svg class="icon" aria-hidden="true"><use href="#i-chev-l"/></svg></button>
+  <figure class="lightbox__fig"><img class="lightbox__img" src="" alt=""><figcaption class="lightbox__cap" data-lb-cap></figcaption></figure>
+  <button class="lightbox__btn lightbox__next" type="button" data-lb-next aria-label="Próxima foto"><svg class="icon" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
+</dialog>
+
+</body>
+</html>
