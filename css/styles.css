@@ -438,3 +438,49 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .anim [data-hero]{opacity:1}
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
 }
+
+/* ---------- AJUSTE MOBILE: SEÇÃO SOBRE ---------- */
+@media (max-width:640px){
+  /* No celular, a seção vira uma única coluna: título, foto e história. */
+  .sobre__grid{
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:1.25rem;
+  }
+
+  /* Libera os elementos internos para serem organizados na coluna. */
+  .sobre__content{display:contents}
+
+  .sobre__content .eyebrow{order:1}
+
+  .sobre__content .section-title{
+    order:2;
+    width:100%;
+    max-width:none;
+    margin:0 0 .25rem;
+    font-size:clamp(2.2rem,9vw,3rem);
+    line-height:1.08;
+  }
+
+  .sobre__photo{
+    order:3;
+    width:min(100%,24rem);
+    margin:.25rem auto .5rem;
+  }
+
+  .sobre__text{
+    order:4;
+    width:100%;
+    max-width:none;
+    gap:1rem;
+    font-size:1.04rem;
+    line-height:1.75;
+  }
+
+  .sobre__quote{
+    order:5;
+    margin-top:.5rem;
+    font-size:clamp(1.8rem,7vw,2.3rem);
+  }
+}
